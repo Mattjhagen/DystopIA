@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 // Generate PNG icons from SVG using Canvas / sharp (if available), else write SVG placeholders
 
 const fs = require('fs');

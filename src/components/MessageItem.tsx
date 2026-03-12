@@ -76,7 +76,6 @@ export function MessageItem({
     onEdit,
     onDelete,
     onRegenerate,
-    isStreaming,
 }: MessageItemProps) {
     const [editMode, setEditMode] = useState(false);
     const [draft, setDraft] = useState(message.content);

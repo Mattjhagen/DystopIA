@@ -3,11 +3,8 @@
 // ============================================================
 'use client';
 import { useState, useRef, KeyboardEvent } from 'react';
-import { SendIcon, StopCircleIcon, ChevronDownIcon } from 'lucide-react';
-import { useAppStore, useSettings, useCharacters } from '@/lib/store';
+import { SendIcon, StopCircleIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { PROVIDER_REGISTRY } from '@/lib/providers/registry';
-import { ProviderId } from '@/types';
 import { useSound } from '@/hooks/useSound';
 
 interface ComposerProps {
@@ -18,7 +15,7 @@ interface ComposerProps {
     characterId?: string;
 }
 
-export function Composer({ chatId, isStreaming, onSend, onStop, characterId }: ComposerProps) {
+export function Composer({ isStreaming, onSend, onStop }: ComposerProps) {
     const [text, setText] = useState('');
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const { playSend } = useSound();

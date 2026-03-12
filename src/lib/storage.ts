@@ -119,6 +119,28 @@ export function exportData(): string {
 }
 
 export function importData(json: string): { chats: Chat[]; characters: Character[] } {
-    const data = JSON.parse(json);
-    return { chats: data.chats ?? [], characters: data.characters ?? [] };
+    try {
+        const data = JSON.parse(json);
+
+        // Simple validation
+        if (!data || typeof data !== 'object') {
+            throw new Error('Invalid JSON data structure');
+        }
+
+        const chats = Array.isArray(data.chats) ? data.chats : [];
+        const characters = Array.isArray(data.characters) ? data.characters : [];
+
+        // Basic item validation (ensure id exists)
+        const validChats = chats.filter((c: Chat) => typeof c.id === 'string');
+        const validCharacters = characters.filter((c: Character) => typeof c.id === 'string');
+
+        return {
+            chats: validChats,
+            characters: validCharacters
+        };
+    } catch (e) {
+        console.error('Import failed:', e);
+        throw e;
+    }
 }
+

@@ -3,7 +3,7 @@
 // ============================================================
 'use client';
 import { useEffect, useRef } from 'react';
-import { useAppStore, useCharacters, useSettings } from '@/lib/store';
+import { useAppStore, useCharacters } from '@/lib/store';
 import { Chat } from '@/types';
 import { MessageItem } from './MessageItem';
 import { Composer } from './Composer';
@@ -17,7 +17,6 @@ interface ChatPanelProps {
 
 export function ChatPanel({ chat, onToggleSidebar }: ChatPanelProps) {
     const store = useAppStore();
-    const settings = useSettings();
     const characters = useCharacters();
     const endRef = useRef<HTMLDivElement>(null);
     const { sendMessage, stopGeneration, regenerate, isStreaming } = useChat({

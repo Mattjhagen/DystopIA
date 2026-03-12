@@ -197,14 +197,29 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
         const reader = new FileReader();
         reader.onload = (ev) => {
             try {
-                const { chats, characters } = importData(ev.target?.result as string);
+                const content = ev.target?.result as string;
+                if (!content) throw new Error('File is empty');
+
+                const { chats, characters } = importData(content);
+
+                if (chats.length === 0 && characters.length === 0) {
+                    alert('No valid chats or characters found in the file.');
+                    return;
+                }
+
                 store.importChats(chats);
                 store.importCharacters(characters);
-                alert(`Imported ${chats.length} chats and ${characters.length} characters.`);
-            } catch {
-                alert('Failed to import: invalid file.');
+
+                alert(`Successfully imported ${chats.length} chats and ${characters.length} characters.`);
+
+                // Clear the input so the same file can be selected again
+                if (fileRef.current) fileRef.current.value = '';
+            } catch (err) {
+                console.error('Import error:', err);
+                alert(`Failed to import: ${(err as Error).message || 'Invalid file format'}`);
             }
         };
+        reader.onerror = () => alert('Failed to read file.');
         reader.readAsText(file);
     };
 

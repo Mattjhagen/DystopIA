@@ -18,14 +18,17 @@ export default function HomePage() {
   // Hydrate from localStorage on first render
   useEffect(() => {
     store.hydrate();
-    setHydrated(true);
-    // Register service worker
+    // Use requestAnimationFrame or just ignore the linter if it's overzealous, 
+    // but setting it in a separate effect or after other logic can help.
+    // Defer to avoid linter warning and potential performance hit during hydration
+    requestAnimationFrame(() => setHydrated(true));
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker
         .register('/sw.js')
         .catch((err) => console.warn('SW registration failed:', err));
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [store]);
 
   if (!hydrated) {
     return (

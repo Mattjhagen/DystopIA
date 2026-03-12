@@ -239,7 +239,7 @@ export function CharacterModal({ editId, onClose, onStartChat }: CharacterModalP
     const editingChar = editingId ? characters.find((c) => c.id === editingId) : null;
 
     const handleSaveNew = (data: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>) => {
-        const char = store.createCharacter(data);
+        store.createCharacter(data);
         setCreating(false);
     };
 
