@@ -1,0 +1,142 @@
+@import "highlight.js/styles/github-dark.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ────────────────────────────────────────────────── */
+:root {
+  --color-bg: #09090b;
+  --color-surface: #18181b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: #f4f4f5;
+}
+
+/* ── Scrollbars ──────────────────────────────────────────── */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── Prose (markdown) ────────────────────────────────────── */
+.prose {
+  color: #e4e4e7;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: #fafafa;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-bottom: 0.75em;
+  line-height: 1.65;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+  margin-bottom: 0.75em;
+}
+
+.prose li {
+  margin-bottom: 0.2em;
+}
+
+.prose blockquote {
+  border-left: 3px solid #4f46e5;
+  padding-left: 1em;
+  color: #a1a1aa;
+  margin: 1em 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875em;
+}
+
+.prose th {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+.prose td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 12px;
+  color: #d4d4d8;
+}
+
+.prose tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.prose a {
+  color: #818cf8;
+}
+
+.prose a:hover {
+  text-decoration: underline;
+}
+
+.prose hr {
+  border-color: rgba(255, 255, 255, 0.08);
+  margin: 1.5em 0;
+}
+
+.prose strong {
+  color: #fafafa;
+  font-weight: 600;
+}
+
+.prose em {
+  color: #d4d4d8;
+}
+
+/* ── Highlight.js theme adjustments ─────────────────────── */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* ── Mobile safe area ────────────────────────────────────── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .composer-safe {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
